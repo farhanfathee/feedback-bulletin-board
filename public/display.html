@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Feedback Wall</title>
+<link rel="stylesheet" href="/css/display.css" />
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <header class="hud">
+    <div class="brand">
+      <span class="pulse"></span>
+      <span>Live Feedback</span>
+    </div>
+    <div class="qr-card" id="qrCard">
+      <img id="qrImg" alt="QR" />
+      <div class="qr-text">
+        <div class="qr-label">Scan to drop a thought</div>
+        <div class="qr-url" id="qrUrl">…</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage" class="stage"></main>
+
+  <footer class="footer">
+    <span id="counter">0 messages</span>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/display.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0f0f1e" />
+<title>Share your thoughts</title>
+<link rel="stylesheet" href="/css/submit.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="logo">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <h1>Drop a thought</h1>
+    <p class="sub">It'll float onto the wall instantly.</p>
+
+    <form id="form" autocomplete="off">
+      <input id="name" maxlength="24" placeholder="Your name (optional)" />
+      <textarea id="text" maxlength="200" rows="4" placeholder="What's on your mind?" required></textarea>
+      <div class="meta">
+        <span id="count">0 / 200</span>
+      </div>
+      <button type="submit" id="send">Send to wall</button>
+    </form>
+
+    <div id="toast" class="toast"></div>
+  </main>
+  <script src="/js/submit.js"></script>
+</body>
+</html>

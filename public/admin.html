@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin · Feedback Wall</title>
+<link rel="stylesheet" href="/css/submit.css" />
+<style>
+  .card { max-width: 560px; }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+  .row label { color: var(--muted); font-size: 14px; min-width: 120px; }
+  .row input[type=number] { max-width: 120px; }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    box-shadow: none;
+    border: 1px solid var(--border);
+  }
+  .btn-danger {
+    background: linear-gradient(135deg, #ff4d6d, #c9184a);
+    box-shadow: 0 8px 24px rgba(255,77,109,0.35);
+  }
+  .msgs {
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+  }
+  .msg-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .msg-item:last-child { border: none; }
+  .msg-text { flex: 1; font-size: 14px; }
+  .msg-text b { color: var(--accent); margin-right: 8px; }
+  .msg-item button {
+    padding: 6px 12px; font-size: 12px; background: rgba(255,77,109,0.2);
+    border: 1px solid rgba(255,77,109,0.4); box-shadow: none; margin: 0;
+  }
+  .links { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .links a { color: var(--accent); text-decoration: none; margin-right: 12px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Admin Panel</h1>
+    <p class="sub">Control the live wall.</p>
+
+    <div class="row">
+      <label>Max on screen</label>
+      <input type="number" id="maxInput" min="1" max="200" />
+      <button class="btn-secondary" id="saveMax">Save</button>
+    </div>
+
+    <div class="row">
+      <label>Profanity filter</label>
+      <label class="switch">
+        <input type="checkbox" id="modToggle" />
+        <span>Enabled</span>
+      </label>
+    </div>
+
+    <div class="row">
+      <button class="btn-danger" id="clearBtn">Clear all messages</button>
+    </div>
+
+    <h3 style="margin-top:24px;font-size:16px;color:var(--muted);">Live messages</h3>
+    <div class="msgs" id="msgs"></div>
+
+    <div class="links">
+      <a href="/display.html" target="_blank">Open display →</a>
+      <a href="/" target="_blank">Open submit page →</a>
+      <a href="/api/qr" target="_blank">View QR →</a>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
