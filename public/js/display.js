@@ -1,15 +1,11 @@
 const stage = document.getElementById('stage');
 const counter = document.getElementById('counter');
-const qrImg = document.getElementById('qrImg');
-const qrUrl = document.getElementById('qrUrl');
 
 const socket = io();
 const bubbles = new Map();
 let maxMessages = 30;
 
 fetch('/api/info').then(r => r.json()).then(info => {
-  qrUrl.textContent = info.submitUrl.replace(/^https?:\/\//, '');
-  qrImg.src = '/api/qr';
   maxMessages = info.max;
 });
 

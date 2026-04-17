@@ -36,7 +36,7 @@ html, body {
   top: 0; left: 0; right: 0;
   padding: 24px 32px;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-start;
   z-index: 10;
   pointer-events: none;
