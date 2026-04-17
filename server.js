@@ -65,9 +65,18 @@ app.post('/api/message', (req, res) => {
   res.json({ ok: true, id: added.id });
 });
 
+function getPublicHost(req) {
+  if (process.env.RAILWAY_PUBLIC_DOMAIN) return process.env.RAILWAY_PUBLIC_DOMAIN;
+  if (process.env.PUBLIC_HOST) return process.env.PUBLIC_HOST;
+  const forwarded = req.headers['x-forwarded-host'] || req.headers.host;
+  if (forwarded && !forwarded.includes('localhost')) return forwarded;
+  return `${getLanIp()}:${config.PORT}`;
+}
+
 app.get('/api/qr', async (req, res) => {
-  const host = req.query.host || `${getLanIp()}:${config.PORT}`;
-  const url = `http://${host}/`;
+  const host = req.query.host || getPublicHost(req);
+  const proto = host.includes('localhost') || host.match(/^\d+\.\d+/) ? 'http' : 'https';
+  const url = `${proto}://${host}/`;
   try {
     const png = await QRCode.toBuffer(url, {
       width: 600, margin: 2,
@@ -80,8 +89,10 @@ app.get('/api/qr', async (req, res) => {
 });
 
 app.get('/api/info', (req, res) => {
+  const host = getPublicHost(req);
+  const proto = host.includes('localhost') || host.match(/^\d+\.\d+/) ? 'http' : 'https';
   res.json({
-    submitUrl: `http://${getLanIp()}:${config.PORT}/`,
+    submitUrl: `${proto}://${host}/`,
     count: queue.all().length,
     max: queue.maxSize,
     moderation: moderationEnabled
